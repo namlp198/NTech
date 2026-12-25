@@ -1,0 +1,12 @@
+{
+  "type": "service",
+  "languages": [
+    "cpp",
+    "csharp",
+    "proto",
+    "powershell",
+    "shell"
+  ],
+  "docs": {},
+  "lintExclude": []
+}

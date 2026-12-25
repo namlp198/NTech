@@ -4,6 +4,10 @@ NVision is NTech's industrial Machine Vision platform for building, deploying, o
 
 The repository is a capability-oriented monorepo. Studio, Runtime, SDKs, plugins, schemas, tests, and reference applications share the same platform contracts while remaining independently evolvable.
 
+## Purpose
+
+NTech NVision: nền tảng Machine Vision công nghiệp để soạn, phát hành, chạy và vận hành các bài kiểm tra ngoại quan tự động, dùng thị giác truyền thống, AI và tự động hóa.
+
 ## Current Status
 
 P0 — Repository and Foundation, P1 — Core Domain and Workflow Engine, and **P2 — Wire Marker Headless Vertical Slice** are complete.
@@ -150,3 +154,7 @@ Shell wrappers are retained for compatible CI and future Linux Runtime work.
 ## License
 
 License and distribution policy will be defined before external release.
+
+## Build and run
+
+Xem `Developer Commands` phía trên: `scripts\restore.ps1`, `scripts\build.ps1`, `scripts\test.ps1`, `scripts\check.ps1`. Cần `OpenCV_DIR` và ONNX Runtime (`scripts\install-onnxruntime.ps1` hoặc `ONNXRUNTIME_ROOT`).
