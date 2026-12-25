@@ -41,4 +41,4 @@ Before making changes, read:
 
 ## Git workflow
 
-**Bắt buộc:** xem mục "Git workflow" trong AGENTS.md và chuẩn tại 06_Repositories/_standards/GIT-WORKFLOW.md (chỉ làm trên develop/feature/fix/hotfix, không động vào main/release/*).
+**Bắt buộc:** xem mục "Git workflow" trong AGENTS.md và chuẩn tại foundations/docs/GIT-WORKFLOW.md (chỉ làm trên develop/feature/fix/hotfix, không động vào main/release/*).

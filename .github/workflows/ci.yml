@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [develop, main, 'release/**']
   pull_request:
 
 permissions:
@@ -10,8 +10,13 @@ permissions:
 
 jobs:
   build-test:
-    runs-on: windows-latest
-    timeout-minutes: 20
+    # Self-hosted: the native engine needs OpenCV (foundations/docs/CI-CD.md). Pull requests from forks never run here.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: powershell
 
     steps:
       - name: Checkout
@@ -24,6 +29,17 @@ jobs:
 
       - name: Restore
         run: dotnet restore NTech.NVision.sln --configfile NuGet.Config
+
+      - name: Build native engine
+        run: |
+          .\scripts\install-onnxruntime.ps1
+          Remove-Item Env:ONNXRUNTIME_ROOT -ErrorAction SilentlyContinue
+          cmake -S . -B artifacts/native/windows-x64 -A x64 -DNVISION_BUILD_TESTS=ON
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build artifacts/native/windows-x64 --config Release --parallel
+
+      - name: Test native engine
+        run: ctest --test-dir artifacts/native/windows-x64 -C Release --output-on-failure
 
       - name: Build
         run: dotnet build NTech.NVision.sln --configuration Release --no-restore
